@@ -32,7 +32,9 @@ document.addEventListener('visibilitychange',
 
 // fetch projects start
 function getProjects() {
-    return fetch("projects.json")
+    // Add cache-busting parameter to prevent caching issues
+    const timestamp = new Date().getTime();
+    return fetch(`projects.json?t=${timestamp}`)
         .then(response => response.json())
         .then(data => {
             return data
@@ -43,61 +45,64 @@ function getProjects() {
 function showProjects(projects) {
     let projectsContainer = document.querySelector(".work .box-container");
     let projectsHTML = "";
+    
     projects.forEach(project => {
+        // Extract categories from the project's category string
+        const categories = project.category.split(',').map(cat => cat.trim().toLowerCase());
+        const categoryClass = categories.map(cat => {
+            if (cat.includes('mern')) return 'mern';
+            if (cat.includes('ml') || cat.includes('machine-learning') || cat.includes('deep-learning')) return 'ml';
+            if (cat.includes('web') || cat.includes('frontend') || cat.includes('backend')) return 'web';
+            if (cat.includes('security') || cat.includes('cryptography')) return 'security';
+            return cat.replace(/\s+/g, '-');
+        }).join(' ');
+        
         projectsHTML += `
-        <div class="grid-item ${project.category}">
-        <div class="box tilt" style="width: 380px; margin: 1rem">
-      <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="project" />
-      <div class="content">
-        <div class="tag">
-        <h3>${project.name}</h3>
-        </div>
-        <div class="desc">
-          <p>${project.desc}</p>
-          <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>`
+        <div class="grid-item ${categoryClass}">
+            <div class="box">
+                <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="${project.name}" />
+                <div class="content">
+                    <div class="tag">
+                        <h3>${project.name}</h3>
+                    </div>
+                    <div class="desc">
+                        <p>${project.desc}</p>
+                        <div class="btns">
+                            <a href="${project.links.code}" class="btn code-btn" target="_blank"><i class="fas fa-code"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
     });
+    
     projectsContainer.innerHTML = projectsHTML;
 
-    // vanilla tilt.js
-    // VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    //     max: 20,
-    // });
-    // // vanilla tilt.js  
-
-    // /* ===== SCROLL REVEAL ANIMATION ===== */
-    // const srtop = ScrollReveal({
-    //     origin: 'bottom',
-    //     distance: '80px',
-    //     duration: 1000,
-    //     reset: true
-    // });
-
-    // /* SCROLL PROJECTS */
-    // srtop.reveal('.work .box', { interval: 200 });
-
-    // isotope filter products
+    // Initialize Isotope for filtering
     var $grid = $('.box-container').isotope({
         itemSelector: '.grid-item',
         layoutMode: 'fitRows',
-        masonry: {
-            columnWidth: 200
-        }
+        stagger: 30,
+        transitionDuration: '0.8s'
     });
 
-    // filter items on button click
+    // Filter items on button click
     $('.button-group').on('click', 'button', function () {
         $('.button-group').find('.is-checked').removeClass('is-checked');
         $(this).addClass('is-checked');
         var filterValue = $(this).attr('data-filter');
         $grid.isotope({ filter: filterValue });
     });
+
+    // Add smooth scroll reveal animation
+    const srtop = ScrollReveal({
+        origin: 'bottom',
+        distance: '80px',
+        duration: 1000,
+        reset: false
+    });
+
+    srtop.reveal('.work .box', { interval: 200 });
 }
 
 getProjects().then(data => {
@@ -105,17 +110,6 @@ getProjects().then(data => {
 })
 // fetch projects end
 
-// Start of Tawk.to Live Chat
-var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-(function () {
-    var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-    s1.async = true;
-    s1.src = 'https://embed.tawk.to/60df10bf7f4b000ac03ab6a8/1f9jlirg6';
-    s1.charset = 'UTF-8';
-    s1.setAttribute('crossorigin', '*');
-    s0.parentNode.insertBefore(s1, s0);
-})();
-// End of Tawk.to Live Chat
 
 // disable developer mode
 document.onkeydown = function (e) {
@@ -135,3 +129,39 @@ document.onkeydown = function (e) {
         return false;
     }
 }
+
+// Tilt effect
+VanillaTilt.init(document.querySelectorAll(".tilt"), {
+  max: 15,
+  speed: 400,
+  glare: true,
+  "max-glare": 0.3,
+});
+
+// Isotope Filter
+$(document).ready(function () {
+  var $grid = $(".box-container").isotope({
+    itemSelector: ".box",
+    layoutMode: "fitRows",
+  });
+
+  $(".button-group .btn").click(function () {
+    $(".button-group .btn").removeClass("is-checked");
+    $(this).addClass("is-checked");
+    var filterValue = $(this).attr("data-filter");
+    $grid.isotope({ filter: filterValue });
+  });
+});
+
+// Scroll Reveal Animation
+function revealOnScroll() {
+  const boxes = document.querySelectorAll(".box");
+  boxes.forEach((box) => {
+    const rect = box.getBoundingClientRect();
+    if (rect.top <= window.innerHeight - 100) {
+      box.classList.add("revealed");
+    }
+  });
+}
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);

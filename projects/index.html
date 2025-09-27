@@ -8,22 +8,23 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link id='favicon' rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-png">
-    <title>Projects | Portfolio Jigar Sable</title>
+    <title>Projects | Portfolio Mansi Wagh</title>
 </head>
 <body oncontextmenu="return false">
 
 <!-- navbar starts -->
 <header>
-        <a href="/" class="logo"><i class="fab fa-node-js"></i> Jigar</a>
+        <a href="/" class="logo"><i class="fab fa-node-js"></i> Mansi</a>
 
         <div id="menu" class="fas fa-bars"></div>
         <nav class="navbar">
             <ul>
             <li><a href="/#home">Home</a></li>
             <li><a href="/#about">About</a></li>
+            <li><a class="active" href="/#achievement">Achievements</a></li>
             <li><a href="/#skills">Skills</a></li>
             <li><a href="/#education">Education</a></li>
-            <li><a class="active" href="/#work">Work</a></li>
+            <li><a class="active" href="/#work">Projects</a></li>
             <li><a href="/#experience">Experience</a></li>
             <li><a href="/#contact">Contact</a></li>
             </ul>
@@ -34,33 +35,61 @@
 <!-- work project section starts -->
 <section class="work" id="work">
 
-  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
-  
-  <div id="filters" class="button-group">
+  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Portfolio</span></h2>
+
+  <!-- Filter buttons -->
+  <div class="button-group">
     <button class="btn is-checked" data-filter="*">All Projects</button>
     <button class="btn" data-filter=".mern">MERN Stack</button>
-    <button class="btn" data-filter=".lamp">LAMP Stack</button>
-    <button class="btn" data-filter=".basicweb">Basic Web</button>
-    <button class="btn" data-filter=".android">Android App</button>
+    <button class="btn" data-filter=".ml">Machine Learning</button>
+    <button class="btn" data-filter=".web">Web Development</button>
+    <button class="btn" data-filter=".security">Security</button>
   </div>
 
   <div class="box-container">
 
-    <!-- <div class="box tilt">
-      <img src="/assets/images/projects/agecalc.PNG" alt="" />
+    <div class="box tilt mern">
+      <img src="/assets/images/projects/agecalc.PNG" alt="Portfolio Project" />
       <div class="content">
         <div class="tag">
-        <h3>Portfolio Website</h3>
+          <h3>Portfolio Website</h3>
         </div>
         <div class="desc">
-          <p>Personal portfolio website. Don't need much info about it, just scroll down. You're here only!</p>
+          <p>Modern personal portfolio website showcasing skills, projects, and achievements with sleek UI/UX design.</p>
           <div class="btns">
-            <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="#" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
+            <a href="#" class="btn code-btn" target="_blank">Code <i class="fas fa-code"></i></a>
           </div>
         </div>
       </div>
-    </div> -->   
+    </div>
+
+    <!-- Add more project boxes similarly -->
+
+  </div>
+
+  <div class="backbtn">
+    <a href="/#home" class="btn">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Home</span>
+    </a>
+  </div>
+
+</section>
+<section class="work" id="work">
+
+  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
+  
+  <!-- Filter buttons -->
+  <div class="button-group">
+    <button class="btn is-checked" data-filter="*">All Projects</button>
+    <button class="btn" data-filter=".mern">MERN Stack</button>
+    <button class="btn" data-filter=".ml">Machine Learning</button>
+    <button class="btn" data-filter=".web">Web Development</button>
+    <button class="btn" data-filter=".security">Security</button>
+  </div>
+
+  <div class="box-container">
+
 
   </div>
 
@@ -94,7 +123,7 @@
 
 <!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
 
-<script src="./script.js"></script>
+<script src="./script.js?v=2"></script>
 
 </body>
 </html>
